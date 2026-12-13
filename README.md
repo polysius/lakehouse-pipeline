@@ -2,6 +2,16 @@
 
 Batch data platform over NYC TLC yellow taxi trip records, with bronze, silver and gold layers, data quality checks and a dashboard.
 
+## Results at a glance
+
+- 41,169,720 NYC yellow taxi rows ingested for 2024-01 to 2024-12, 12 months loaded in about 61 seconds.
+- 1,481,846 rows (3.6%) rejected by named data-quality rules.
+- A planted bad batch (2024-04) failed 4 of 10 checks (175,148 rows) and raised the alert.
+- dbt star schema with 36 passing build steps and 24 tests. The monthly load is an Airflow DAG, run with `airflow dags test`.
+- Limits: the dashboard screenshot is still pending, and the Docker Compose stack has not been started.
+
+Details and caveats are in RESULTS.md.
+
 ## Decisions
 
 Dataset: NYC TLC trip records, yellow taxi, monthly parquet files.
